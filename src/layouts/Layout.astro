@@ -1,6 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
+import { PUBLIC_CF_ANALYTICS_TOKEN } from "astro:env/client";
 import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 import { getAssetPath } from "@/utils/withBase";
 import config from "@/config";
@@ -87,6 +88,19 @@ const rssHref = getAssetPath("rss.xml");
         <meta
           name="google-site-verification"
           content={site.googleVerification}
+        />
+      )
+    }
+
+    <!-- Cloudflare Web Analytics beacon (loaded once; tracks client-side
+         navigations made via the ClientRouter as well) -->
+    {
+      PUBLIC_CF_ANALYTICS_TOKEN && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: PUBLIC_CF_ANALYTICS_TOKEN })}
         />
       )
     }
