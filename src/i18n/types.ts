@@ -84,6 +84,34 @@ export interface UIStrings {
     empty: string;
     copiedFallback: string;
   };
+  composePost: {
+    open: string;
+    title: string;
+    close: string;
+    titleLabel: string;
+    titlePlaceholder: string;
+    descLabel: string;
+    descPlaceholder: string;
+    tagsLabel: string;
+    tagsPlaceholder: string;
+    slugLabel: string;
+    slugPlaceholder: string;
+    bodyLabel: string;
+    bodyPlaceholder: string;
+    write: string;
+    preview: string;
+    previewEmpty: string;
+    draft: string;
+    hint: string;
+    publish: string;
+    cancel: string;
+    clear: string;
+    hide: string;
+    emptyTitle: string;
+    emptyDesc: string;
+    emptyBody: string;
+    copiedFallback: string;
+  };
   notFound: {
     title: string;
     message: string;

@@ -15,6 +15,12 @@ export default defineAstroPaperConfig({
   posts: {
     perPage: 4,
     perIndex: 4,
+    // /posts 右下角的「写文章」入口，与 notes 一样只拼 GitHub 预填链接，不接触 token。
+    compose: {
+      repo: "kittc/blog",
+      branch: "main",
+      dir: "src/content/posts",
+    },
   },
   notes: {
     perPage: 20,

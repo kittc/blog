@@ -21,6 +21,15 @@ interface SiteConfig {
   googleVerification?: string;
 }
 
+interface ComposeConfig {
+  /** `<owner>/<repo>` that hosts this site, e.g. "kittc/blog". */
+  repo: string;
+  /** Branch the prefilled GitHub page commits to. */
+  branch: string;
+  /** Target directory inside the repo, e.g. "src/content/posts". */
+  dir: string;
+}
+
 interface PostsConfig {
   /** Posts per page on paginated listing pages */
   perPage?: number;
@@ -32,15 +41,12 @@ interface PostsConfig {
    * there is no sub-day boundary left for a margin to cover. Safe to remove.
    */
   scheduledPostMargin?: number;
-}
-
-interface NotesComposeConfig {
-  /** `<owner>/<repo>` that hosts this site, e.g. "kittc/blog". */
-  repo: string;
-  /** Branch the prefilled GitHub page commits to. */
-  branch: string;
-  /** Notes directory inside the repo, e.g. "src/content/notes". */
-  dir: string;
+  /**
+   * Quick-compose entry on /posts. Same token-free model as notes compose:
+   * the form only builds a prefilled GitHub "new file" URL. Omit (or set
+   * false) to hide the entry entirely.
+   */
+  compose?: ComposeConfig | false;
 }
 
 interface NotesConfig {
@@ -51,7 +57,7 @@ interface NotesConfig {
    * "new file" URL — no token is stored or sent anywhere, and GitHub enforces
    * write permission. Omit (or set false) to hide the entry entirely.
    */
-  compose?: NotesComposeConfig | false;
+  compose?: ComposeConfig | false;
 }
 
 interface FeaturesConfig {
